@@ -1,13 +1,13 @@
 import prisma from "../config/prisma.js";
 import { hashPassword, comparePassword,  } from "../utils/bcrypt.utils.js";
-import bcrypt from "bcryptjs";
+
 import jwt from "jsonwebtoken";
 import ApiError from "../utils/ApiError.js";
 import asyncHandler from "../utils/Asynchandler.js";
 import ApiResonse from "../utils/ApiResponse.js";
 
 export const register = asyncHandler(async (req, res) => {
-    const { name, email, password } = req.body;
+    const { username, email, password } = req.body;
     
     const existingUser = await prisma.user.findUnique({
         where: { email },
@@ -21,7 +21,7 @@ export const register = asyncHandler(async (req, res) => {
 
     const user = await prisma.user.create({
         data: {
-            name,
+            username,
             email,
             password: hashedPassword,
         }
@@ -32,6 +32,7 @@ export const register = asyncHandler(async (req, res) => {
         id: user.id,
         name: user.name,
         email: user.email,
+        password:user.password
     },'User registered successfully'));
 });
 
@@ -71,7 +72,7 @@ export const me = asyncHandler(async (req, res) => {
 
     res.json(new ApiResonse(true, {
         id: user.id,
-        name: user.name,
+        username: user.username,
         email: user.email,
     },'User profile retrieved successfully'));
 });

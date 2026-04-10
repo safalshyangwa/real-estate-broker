@@ -7,6 +7,8 @@ export default defineConfig({
   schema: "prisma/schema.prisma",
   migrations: {
     path: "prisma/migrations",
+    // Change this to a full command
+    seed: "node prisma/seed.js", 
   },
   datasource: {
     url: env("DATABASE_URL"),

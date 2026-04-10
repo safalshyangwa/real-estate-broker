@@ -4,7 +4,7 @@ import { addToFavourites,removeFromFavourites,getFavourites } from '../controlle
 
 const router = express.Router();
 router.get('/', Authmiddleware, getFavourites);
-router.post('/:propertyId', Authmiddleware, addToFavourites);
+router.post('/:propertyId',Authmiddleware, addToFavourites);
 router.delete('/:propertyId', Authmiddleware, removeFromFavourites);
 
 export default router;

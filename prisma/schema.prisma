@@ -5,6 +5,7 @@
 
 generator client {
   provider = "prisma-client-js"
+
 }
 
 datasource db {
@@ -14,7 +15,7 @@ datasource db {
 
 model User {
   id         Int         @id @default(autoincrement())
-  name       String
+  username   String
   email      String      @unique
   password   String
   role       String      @default("buyer")
@@ -27,8 +28,11 @@ model Property {
   title      String
   price      Int
   location   String
-  description String
+  verified   Boolean  @default(false)
+  images     String[] // 👈 multiple images
   createdAt   DateTime @default(now())
+
+  isSeeded  Boolean  @default(false)
   userId     Int?
   user       User?    @relation(fields: [userId], references: [id])
   favourites Favourite[]

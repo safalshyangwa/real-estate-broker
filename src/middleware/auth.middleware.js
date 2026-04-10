@@ -1,12 +1,9 @@
-import jwt from 'jsonwebtoken';
-import prisma from '../config/prisma.js';
-
 export const Authmiddleware = async (req, res, next) => {
     try {
-        const token = req.cookies.token;
+        const token = req.cookies?.token;
 
         if (!token) {
-            return res.status(401).json({ message: 'Not authorized' });
+            return res.status(401).json({ message: 'No token' });
         }
 
         const decoded = jwt.verify(token, process.env.JWT_SECRET);
@@ -19,10 +16,9 @@ export const Authmiddleware = async (req, res, next) => {
             return res.status(401).json({ message: 'User not found' });
         }
 
-        req.user = user;
+        req.user = user; // 🔥 REQUIRED
         next();
-    } catch (error) {
-        next(error);
+    } catch (err) {
+        return res.status(401).json({ message: 'Invalid token' });
     }
 };
-
